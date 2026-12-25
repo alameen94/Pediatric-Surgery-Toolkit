@@ -1,36 +1,41 @@
-# Pediatric Surgery Toolkit
+# Pediatric Surgery Toolkit — Patient Log
 
-An open-source project initiated by Dr. Alameen Ali Khalaf, a pediatric surgery resident in Iraq.
+An open-source project initiated by Dr. Alameen Ali Khalaf, a pediatric surgery resident in Iraq, with AI-assisted development.
 
-## Project Mission
+## Live Demo
 
-To develop accessible digital tools that support pediatric surgery residents in surgical training, academic research, and clinical documentation.
+https://alameen94.github.io/Pediatric-Surgery-Toolkit/
 
-## Planned Features
+## Current Features
 
 - Digital surgical logbook
-- Anonymized surgical case tracking
-- Research data management
-- Statistical analysis and visualization
-- Postoperative follow-up tracking
-- Surgical training progress dashboard
-- CSV data import and export
-- Pediatric surgery educational resources
+- In-patient and elective surgery lists
+- Resident operation records
+- Patient timeline and follow-up tracking
+- Customizable diagnosis colors
+- Investigations and image organization
+- Reoperation and discharge records
+- Statistics and surgical reports
+- CSV export and backup management
+- Duplicate detection and data quality checks
 
-## Development Status
+## Development Roadmap
 
-Early-stage development. The features listed above are planned and are not yet implemented.
+- Native iOS application using SwiftUI and SwiftData
+- Secure data storage and authentication
+- AI-assisted documentation
+- Optical character recognition
+- Voice-based data entry
 
-## Privacy and Safety
+## Privacy and Security
 
-No identifiable patient information should be uploaded to this repository. The toolkit is intended for educational and research purposes, not as a substitute for clinical judgment.
+The public web application is a development demonstration intended for fictional data only. Do not enter or upload identifiable patient information. Browser storage is not encrypted. AI and cloud synchronization are disabled in this version.
 
 ## Contributions
 
-Developers, pediatric surgeons, and surgical residents are welcome to contribute ideas, report issues, and participate in development.
+Feedback, bug reports and contributions are welcome from clinicians and software developers.
 
-## Project Maintainer
+## Maintainer
 
 Dr. Alameen Ali Khalaf
-Pediatric Surgery Resident
-Iraq
+Pediatric Surgery Resident — Iraq
