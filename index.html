@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pediatric Surgery Toolkit — Training Logbook</title>
+<style>
+:root{color-scheme:light;--ink:#142d3b;--sub:#5c717b;--line:#d9e5e8;--teal:#086b68;--bg:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}header{background:#10303d;color:white;padding:25px 20px}header h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:-.04em}header p{margin:4px 0 0;color:#c9dedf}main{max-width:1100px;margin:auto;padding:20px}.notice{background:#fff4de;border:1px solid #eddbb0;padding:12px 15px;border-radius:10px;color:#684c19;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric,section{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}.metric strong{font-size:28px;display:block;line-height:1.2}.metric span{color:var(--sub);font-size:13px}.layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr);gap:16px}h2{margin:0 0 14px;font-size:19px}label{display:block;margin:12px 0 5px;font-weight:600;font-size:13px}input,select{width:100%;padding:10px;border:1px solid #b9cbd1;border-radius:8px;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible{outline:3px solid #69c7c0;outline-offset:2px}.primary,.secondary,.remove{border:0;border-radius:8px;padding:10px 13px;font-weight:600}.primary{color:white;background:var(--teal);width:100%;margin-top:18px}.secondary{background:#e9f2f2;color:#125b5a}.remove{background:#fff0ee;color:#9a332b;padding:6px 10px}.secondary:disabled{opacity:.45;cursor:default}.tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:120px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:440px;text-align:left}th,td{padding:11px 7px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--sub)}td{font-size:14px}.muted{color:var(--sub);font-size:13px}.empty{text-align:center;color:var(--sub);padding:26px 8px}.status{min-height:22px;margin:8px 0 0;color:var(--teal);font-size:13px}footer{margin:22px 0;color:var(--sub);font-size:12px;text-align:center}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:12px}.metric{padding:12px}.metric strong{font-size:23px}.metric span{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div style="max-width:1060px;margin:auto"><h1>Pediatric Surgery Toolkit</h1><p>Training logbook · Prototype 0.1</p></div></header>
+<main>
+<div class="notice"><strong>Training demonstration only.</strong> Use fictional entries, never real patient details. Records remain in this session and are lost when you reload the page. This is not a clinical system.</div>
+<div class="metrics" aria-label="Logbook summary">
+<div class="metric"><strong id="total">0</strong><span>Total entries</span></div>
+<div class="metric"><strong id="performed">0</strong><span>Performed</span></div>
+<div class="metric"><strong id="assisted">0</strong><span>Assisted</span></div>
+</div>
+<div class="layout">
+<section>
+<h2>Add training entry</h2>
+<form id="entry">
+<label for="procedure">Procedure</label><select id="procedure" required><option value="">Select procedure</option><option>Inguinal hernia repair</option><option>Appendectomy</option><option>Orchidopexy</option><option>Pyloromyotomy</option><option>Colostomy</option><option>Other pediatric procedure</option></select>
+<label for="approach">Approach</label><select id="approach" required><option>Open</option><option>Laparoscopic</option><option>Other / not applicable</option></select>
+<label for="role">Training role</label><select id="role" required><option>Observed</option><option>Assisted</option><option>Performed</option></select>
+<label for="duration">Operative time (minutes, optional)</label><input id="duration" type="number" min="1" max="1440" step="1" placeholder="e.g. 30">
+<button class="primary" type="submit">Add fictional entry</button>
+<p class="status" id="status" role="status"></p>
+</form>
+</section>
+<section>
+<h2>Training entries</h2>
+<div class="tools"><input type="search" id="filter" aria-label="Search entries" placeholder="Search procedure or role"><button class="secondary" id="sample">Load examples</button><button class="secondary" id="export">Export CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Procedure</th><th>Approach</th><th>Role</th><th>Minutes</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="shown"></p>
+</section>
+</div>
+<footer>Open-source project · Dr. Alameen Ali Khalaf · Educational prototype</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let entries = [], nextId = 1;
+function add(procedure, approach, role, duration) {
+  entries.push({id:nextId++, procedure, approach, role, duration});
+}
+function render() {
+  $("total").textContent = entries.length;
+  $("performed").textContent = entries.filter(e=>e.role==="Performed").length;
+  $("assisted").textContent = entries.filter(e=>e.role==="Assisted").length;
+  const query = $("filter").value.trim().toLowerCase();
+  const visible = entries.filter(e=>[e.procedure,e.approach,e.role].some(v=>v.toLowerCase().includes(query)));
+  $("rows").replaceChildren();
+  for(const e of visible) {
+    const tr = document.createElement("tr");
+    for(const value of [e.procedure,e.approach,e.role,e.duration || "—"]) {
+      const td = document.createElement("td");td.textContent=value;tr.append(td);
+    }
+    const td=document.createElement("td"), button=document.createElement("button");
+    button.type="button";button.className="remove";button.textContent="Remove";
+    button.setAttribute("aria-label","Remove training entry "+e.id);
+    button.addEventListener("click",()=>{entries=entries.filter(x=>x.id!==e.id);render();$("status").textContent="Entry removed.";});
+    td.append(button);tr.append(td);$("rows").append(tr);
+  }
+  if(!visible.length) {
+    const tr=document.createElement("tr"),td=document.createElement("td");
+    td.colSpan=5;td.className="empty";td.textContent=entries.length?"No matching entries.":"No entries yet. Add an entry or load fictional examples.";tr.append(td);$("rows").append(tr);
+  }
+  $("shown").textContent=visible.length+" of "+entries.length+" entries";
+  $("export").disabled=!entries.length;
+}
+$("entry").addEventListener("submit",event=>{
+  event.preventDefault();
+  add($("procedure").value,$("approach").value,$("role").value,$("duration").value);
+  event.target.reset();$("filter").value="";render();$("status").textContent="Fictional entry added.";
+});
+$("filter").addEventListener("input",render);
+$("sample").addEventListener("click",()=>{
+  add("Inguinal hernia repair","Laparoscopic","Performed","32");
+  add("Appendectomy","Open","Assisted","45");
+  add("Orchidopexy","Open","Observed","35");
+  $("filter").value="";render();$("status").textContent="Three fictional examples added.";
+});
+$("export").addEventListener("click",()=>{
+  const escapeCsv=v=>'"'+String(v).replaceAll('"','""')+'"';
+  const csv=[["Procedure","Approach","Role","Operative time (minutes)"],...entries.map(e=>[e.procedure,e.approach,e.role,e.duration])].map(row=>row.map(escapeCsv).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="training-demo.csv";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script>
+</body>
+</html>
